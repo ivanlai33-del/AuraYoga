@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuraYoga Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Dancing+Script:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+              serif: ['"Playfair Display"', 'serif'],
+              cinzel: ['"Cinzel"', 'serif'],
+              cursive: ['"Dancing Script"', 'cursive'],
+            },
+            colors: {
+              primary: {
+                50: '#F9F7F2',  /* 暖白底色 (Silk Base) */
+                100: '#F2EFE9',
+                200: '#EBE7DE',
+                300: '#D4AF37', /* 絲綢金 (Accent) */
+                400: '#B89B2D',
+                500: '#4B5D43', /* 苔蘚綠 (Primary) */
+                600: '#3D4D36',
+                700: '#2F3C2A',
+                800: '#222B1E',
+                900: '#3E2723', /* 深核桃木 (Text) */
+                950: '#1A110F',
+              },
+              accent: {
+                gold: '#C5A059',
+                moss: '#4B5D43',
+                sand: '#E5D3B3',
+                stone: '#D1D1D1',
+              }
+            },
+            animation: {
+              'breathe': 'breathe 12s ease-in-out infinite',
+              'float': 'float 8s ease-in-out infinite',
+              'fade-in-up': 'fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'reveal-mask': 'revealMask 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards',
+              'silk-flow-1': 'silkFlow1 25s ease-in-out infinite alternate',
+              'silk-flow-2': 'silkFlow2 30s ease-in-out infinite alternate-reverse',
+              'silk-flow-3': 'silkFlow3 22s ease-in-out infinite alternate',
+              'light-sweep': 'lightSweep 8s linear infinite',
+              'enso-breathe': 'ensoBreathe 6s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(40px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              revealMask: {
+                '0%': { transform: 'translateY(100%)' },
+                '100%': { transform: 'translateY(0)' },
+              },
+              silkFlow1: {
+                '0%': { transform: 'translate(0, 0) scale(1) rotate(0deg)' },
+                '50%': { transform: 'translate(10%, 15%) scale(1.1) rotate(5deg)' },
+                '100%': { transform: 'translate(-5%, 5%) scale(0.9) rotate(-3deg)' },
+              },
+              silkFlow2: {
+                '0%': { transform: 'translate(0, 0) scale(1) rotate(0deg)' },
+                '50%': { transform: 'translate(-15%, -10%) scale(1.2) rotate(-8deg)' },
+                '100%': { transform: 'translate(10%, -20%) scale(0.8) rotate(4deg)' },
+              },
+              silkFlow3: {
+                '0%': { transform: 'translate(0, 0) scale(1)' },
+                '50%': { transform: 'translate(20%, -5%) scale(1.3)' },
+                '100%': { transform: 'translate(-10%, 15%) scale(0.7)' },
+              },
+              lightSweep: {
+                '0%': { transform: 'translateX(-100%) skewX(-25deg)' },
+                '50%': { transform: 'translateX(100%) skewX(-25deg)' },
+                '100%': { transform: 'translateX(100%) skewX(-25deg)' },
+              },
+              ensoBreathe: {
+                '0%, 100%': { transform: 'scale(1) rotate(0deg)', opacity: '0.8' },
+                '50%': { transform: 'scale(1.05) rotate(1deg)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --color-primary: #4B5D43; /* Moss Green */
+        --color-accent: #C5A059;  /* Silk Gold */
+        --color-bg: #F9F7F2;      /* Warm Silk White */
+        --color-text: #3E2723;    /* Walnut Dark */
+      }
+      body {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: 'Noto Sans TC', sans-serif;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+      
+      .font-cinzel { font-family: 'Cinzel', serif; }
+      
+      /* Silk Borders */
+      .border-silk { border-width: 0.5px; border-color: rgba(197, 160, 89, 0.3); }
+      
+      /* Organic shape for icons */
+      .organic-shape {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      }
+      .organic-shape-2 {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      }
+
+      /* Golden White Breathing Light Effects */
+      .light-blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(120px);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .blob-1 {
+        top: -10%;
+        right: -5%;
+        width: 70vw;
+        height: 70vw;
+        /* Warm Morning Light */
+        background: radial-gradient(circle, rgba(255, 253, 245, 0.8) 0%, rgba(229, 211, 179, 0.1) 60%, rgba(255, 255, 255, 0) 70%);
+        animation: float-random-1 25s infinite alternate ease-in-out;
+      }
+      
+      .blob-2 {
+        top: 40%;
+        left: -15%;
+        width: 80vw;
+        height: 80vw;
+        /* Soft Moss Reflection */
+        background: radial-gradient(circle, rgba(75, 93, 67, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+        animation: float-random-2 30s infinite alternate-reverse ease-in-out;
+      }
+
+      .blob-3 {
+        bottom: -10%;
+        right: 10%;
+        width: 60vw;
+        height: 60vw;
+        /* Ethereal Glow */
+        background: radial-gradient(circle, rgba(255, 255, 240, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+        animation: float-random-3 28s infinite alternate ease-in-out;
+      }
+
+      @keyframes float-random-1 {
+        0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+        33% { transform: translate(-5%, 10%) scale(1.1); opacity: 0.6; }
+        66% { transform: translate(5%, 15%) scale(0.95); opacity: 0.3; }
+        100% { transform: translate(0, 5%) scale(1.05); opacity: 0.5; }
+      }
+
+      @keyframes float-random-2 {
+        0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+        50% { transform: translate(10%, -10%) scale(1.2); opacity: 0.6; }
+        100% { transform: translate(-5%, -5%) scale(0.9); opacity: 0.3; }
+      }
+
+      @keyframes float-random-3 {
+        0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+        33% { transform: translate(-10%, -10%) scale(1.1); opacity: 0.5; }
+        66% { transform: translate(15%, -5%) scale(0.9); opacity: 0.2; }
+        100% { transform: translate(5%, 5%) scale(1); opacity: 0.4; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
